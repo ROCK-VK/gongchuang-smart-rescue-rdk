@@ -27,30 +27,7 @@
 
 ## 系统架构
 
-```mermaid
-flowchart LR
-    subgraph PC["Windows 桌面端 (PySide6)"]
-        VC["RDKVisionConsole<br/>实时图传 / YOLO叠框 / LAB阈值调试 / 本地录像"]
-        LC["LocalizationConsole<br/>3m×3m 矢量地图 / 状态1~8调试 / 状态8参数同步 / 手动遥控"]
-    end
-
-    subgraph RDK["RDK X5 上位机 (Linux / ROS 2 / BPU)"]
-        VS["rdk_vision_server<br/>USB MJPEG 采集 / BPU YOLO11n / LAB特征 / HTTP:8765 / WS:8767"]
-        S8["rdk_decision (State 8)<br/>离场撞散 / 目标锁定 / 单目测距 / 检视投票 / 返航 / 安全区方正推进"]
-        GW["UART-TCP Gateway<br/>TCP:8768 ↔ /dev/ttyS1 (115200 8N1)"]
-    end
-
-    subgraph MCU["下位机 (未开源，按协议对接)"]
-        STM["STM32 底盘与执行机构<br/>全向运动 / 轮式里程计 30Hz / 舵机与抓手 / 实体按键"]
-    end
-
-    VC <-->|"HTTP 8765 / JPEG WS 8767"| VS
-    LC <-->|"HTTP 8765 (配置同步与观测)"| VS
-    LC <-->|"TCP 8768 (AA 55 ... 0D)"| GW
-    VS <-->|"实时检测与LAB特征"| S8
-    S8 <-->|"TCP 8768 本地闭环"| GW
-    GW <-->|"UART 115200 8N1"| STM
-```
+![智能救援机器人 RDK X5 上位机系统架构](docs/images/system_architecture.jpg)
 
 ---
 
