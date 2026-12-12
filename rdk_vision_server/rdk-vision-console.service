@@ -1,0 +1,18 @@
+[Unit]
+Description=RDK X5 Vision Console camera and control service
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/userdata/rdk_vision_console/rdk_server
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/bin/bash -lc 'source /opt/tros/humble/setup.bash && exec /usr/bin/python3 /userdata/rdk_vision_console/rdk_server/api_server.py'
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=15
+KillMode=control-group
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,96 @@
+{
+  "api_host": "0.0.0.0",
+  "default_camera": "usb_camera",
+  "api_port": 8765,
+  "discovery_port": 8766,
+  "jpeg_ws_port": 8767,
+  "record_root": "/userdata/recordings",
+  "min_free_gb": 1.0,
+  "frame_rate_options": [5, 15, 20, 30],
+  "default_frame_rate": 15,
+  "yolo_profile_enabled": false,
+  "cameras": {
+    "imx219": {
+      "enabled": true,
+      "name": "IMX219",
+      "mipi_channel": 0,
+      "topic": "/image_raw",
+      "encoding": "nv12",
+      "width": 1280,
+      "height": 720,
+      "capture_fps_target": 30,
+      "sensor_mode": "1920x1080@30",
+      "normalizer_topic": "/image_raw",
+      "working_topic": "/rdk_vision_console/imx219/working_image"
+    },
+    "d435i": {
+      "enabled": true,
+      "name": "D435i IR1",
+      "topic": "/camera/camera/infra1/image_rect_raw",
+      "encoding": "mono8",
+      "width": 640,
+      "height": 480,
+      "capture_fps_target": 30,
+      "sensor_mode": "infra1/infra2 640x480@30 + gyro 200Hz + accel 250Hz",
+      "normalizer_topic": "/rdk_vision_console/d435i/nv12",
+      "working_topic": "/rdk_vision_console/d435i/working_image"
+    },
+    "d435i_rgb": {
+      "enabled": true,
+      "name": "D435i RGB",
+      "topic": "/camera/camera/color/image_raw",
+      "encoding": "rgb8",
+      "width": 1280,
+      "height": 720,
+      "capture_fps_target": 30,
+      "sensor_mode": "color 1280x720@30",
+      "normalizer_topic": "/rdk_vision_console/d435i_rgb/nv12",
+      "working_topic": "/rdk_vision_console/d435i_rgb/working_image"
+    },
+    "usb_camera": {
+      "enabled": true,
+      "autostart_on_boot": true,
+      "name": "USB 摄像头（MJPEG）",
+      "driver": "hobot_usb_cam",
+      "device_path": "/dev/v4l/by-id/usb-DHZJ-240229-XH_Integrated_Webcam_HD-video-index0",
+      "topic": "/rdk_vision_console/usb_camera/mjpeg",
+      "camera_info_topic": "/rdk_vision_console/usb_camera/camera_info",
+      "message_type": "compressed",
+      "encoding": "jpeg",
+      "width": 1280,
+      "height": 720,
+      "capture_fps_target": 30,
+      "sensor_mode": "MJPEG 1280x720@30",
+      "sampled_topic": "/rdk_vision_console/usb_camera/preview/sampled/jpeg",
+      "decoded_topic": "/rdk_vision_console/usb_camera/preview/decoded/bgr8",
+      "corrected_topic": "/rdk_vision_console/usb_camera/preview/corrected/bgr8",
+      "decoded_nv12_topic": "/rdk_vision_console/usb_camera/preview/decoded/nv12",
+      "corrected_nv12_topic": "/rdk_vision_console/usb_camera/preview/corrected/nv12",
+      "working_topic": "/rdk_vision_console/usb_camera/preview/jpeg"
+    }
+  },
+  "preview": {
+    "single_fps": 15,
+    "jpeg_quality": 80
+  },
+  "preview_correction": {
+    "usb_camera": {
+      "enabled": false,
+      "backend": "x5_gdc",
+      "strength": 1.5,
+      "zoom": 1.0,
+      "gdc_bin_path": "/userdata/usb_gdc_poc/openmv_gdc_strength_1.5/gdc.bin",
+      "x_corr": 0.0,
+      "y_corr": 0.0,
+      "jpeg_quality": 90,
+      "cv_threads": 2,
+      "decoder_channel": 2,
+      "encoder_channel": 3
+    }
+  },
+  "recording": {
+    "bitrate_kbps_target": 10000,
+    "codec": "h264",
+    "container": "mp4"
+  }
+}
