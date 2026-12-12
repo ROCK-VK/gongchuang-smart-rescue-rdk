@@ -21,7 +21,7 @@
 
 ## 实车对抗演示视频
 
-> 🎬 **Bilibili 视频**：[【【已坠机】上海工创智能救援省一，单局70分，双车对抗赛前模拟，再见了所有的国赛 | 2026 工程实践与创新能力大赛】](https://www.bilibili.com/video/BV1LdkazVE95?vd_source=e05b56167e0b4935a5bbc96196d704a5)
+> 🎬 **Bilibili 视频**：[【已开源】上海工创智能救援省一，单局70分，双车对抗赛前模拟，再见了所有的国赛 | 2026 工程实践与创新能力大赛](https://www.bilibili.com/video/BV1LdkazVE95?vd_source=e05b56167e0b4935a5bbc96196d704a5)
 
 ---
 
